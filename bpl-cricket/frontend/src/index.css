@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050914;
+    color: #ffffff;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #050914;
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Broadcast Glass Panels */
+.bpl-panel {
+  background: linear-gradient(145deg, rgba(14, 32, 61, 0.78), rgba(7, 20, 38, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.bpl-panel-gold {
+  background: linear-gradient(145deg, rgba(20, 36, 62, 0.85), rgba(7, 20, 38, 0.94));
+  border: 1px solid rgba(216, 172, 69, 0.35);
+  box-shadow: 0 12px 40px -18px rgba(216, 172, 69, 0.25);
+}
+
+.bpl-gold-text {
+  background: linear-gradient(135deg, #F5DA8A 0%, #D8AC45 48%, #B88628 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bpl-hero-mesh {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(117, 71, 216, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(216, 172, 69, 0.2) 0%, transparent 40%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.52) 0%, rgba(7, 20, 38, 0.88) 70%, #050914 100%);
+}
+
+/* Live Pulsing Dot (respects reduced motion) */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #E53935;
+  box-shadow: 0 0 10px #E53935;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot {
+    animation: livePulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+/* Accessible Scrollable Table Container */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+.table-wrapper:focus-visible {
+  outline: 2px solid #D8AC45;
+  outline-offset: 2px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050914;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 172, 69, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 172, 69, 0.6);
+}

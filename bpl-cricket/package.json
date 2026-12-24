@@ -1,0 +1,16 @@
+{
+  "name": "bpl-cricket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baladiamal Premiere League (BPL) - Full-Stack Cricket Platform",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend run test",
+    "prisma:generate": "npx prisma generate --schema=database/prisma/schema.prisma",
+    "prisma:migrate": "npx prisma migrate deploy --schema=database/prisma/schema.prisma",
+    "prisma:seed": "npx tsx database/prisma/seed.ts"
+  }
+}
